@@ -1,0 +1,25 @@
+# Render blueprint: on render.com choose New → Blueprint and pick this repository.
+services:
+  - type: web
+    name: hometown-threads
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/state
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Keeps shoppers and shops signed in across restarts.
+      - key: SECRET
+        generateValue: true
+      # Seller PIN for every sample shop. Render asks you for it when you create the service.
+      - key: DEMO_PIN
+        sync: false
+      # Your Render address, e.g. https://hometown-threads.onrender.com (used for the QR code).
+      - key: PUBLIC_URL
+        sync: false
+      # "on" keeps Reset demo and the simulator working (good while recording the video).
+      # Change it to "off" before sharing the link widely, so visitors can't wipe the data.
+      - key: DEMO_RESET
+        value: "on"
